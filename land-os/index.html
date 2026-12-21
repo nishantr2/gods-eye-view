@@ -34,7 +34,7 @@
       <div><div class="kicker">eTribe · local-first</div><h1>Land OS</h1><p>Property acquisition radar for bank-auction opportunities. Reserve price is not treated as market value.</p></div>
       <div class="as-of">Data verified through <b>6 Oct 2026</b></div>
     </header>
-    <nav class="tabs"><span class="tab muted-tab">Property Missions</span><span class="tab active">Auction Properties ≤ ₹50L</span><span class="tab muted-tab">Digital Twin</span><span class="tab muted-tab">Vastu / Design</span></nav>
+    <nav class="tabs"><span class="tab muted-tab">Property Missions</span><span class="tab active">Auction Properties ≤ ₹50L</span><span class="tab muted-tab">Digital Twin</span><span class="tab muted-tab">Vastu / Design</span><a class="tab" href="#broker-intelligence">Broker Intelligence</a></nav>
     <section class="summary-grid"><div class="summary"><span>Matches</span><strong id="count">0</strong></div><div class="summary"><span>Avg reserve</span><strong id="avg-reserve">—</strong></div><div class="summary"><span>Avg evidenced discount</span><strong id="avg-discount">—</strong></div><div class="summary"><span>Shortlisted</span><strong id="shortlist-count">0</strong></div></section>
     <section class="filters">
       <label>Search<input id="search" type="search" placeholder="Panvel, Goa, ICICI…" /></label>
@@ -47,6 +47,19 @@
     </section>
     <aside class="method-note"><b>“Real value” means estimated market value, not a guaranteed sale price.</b> A value appears only when a source publishes a defensible market discount/estimate. Otherwise the card says “Research needed.” All areas are displayed in m².</aside>
     <section id="property-list" class="property-list"></section>
+  <section id="broker-intelligence" style="margin-top:32px">
+      <header><div class="eyebrow">PROPERTY INTELLIGENCE · Live on demand</div><h2>Broker opportunities</h2><p class="location">Unverified broker claims, not confirmed market values. No precise map pins until identity is verified.</p></header>
+      <form id="broker-filters" class="filters" style="position:static;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));margin-top:12px">
+        <label>Type<select id="broker-kind"><option value="listing">Listings</option><option value="requirement">Buyer requirements</option></select></label>
+        <label>Transaction<select id="broker-tx"><option value="sale">Sale</option><option value="rent">Rent</option></select></label>
+        <label>Exact locality<input id="broker-locality" placeholder="Valpoi, Panjim…"/></label>
+        <label>Maximum price (₹)<input id="broker-budget" type="number" min="1" value="5000000"/></label>
+        <button type="submit">Refresh results</button>
+      </form>
+      <p class="method-note" id="broker-status" role="status">Select filters and refresh. A local read-only proxy uses the existing Land OS MCP; no background refresh.</p>
+      <div id="broker-results" class="property-list"></div>
+    </section>
+    <script type="module" src="./broker-intelligence.js"></script>
   </main>
   <script type="module">
     const PROPERTIES = [
